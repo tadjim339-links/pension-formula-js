@@ -1,0 +1,1 @@
+{ "name": "pension-formula-js", "version": "1.0.0", "description": "Final average salary and multiplier-style pension formulas, dependency-free.", "main": "index.js", "scripts": { "test": "node test.js" }, "license": "MIT", "homepage": "https://teacherpensionestimator.com/" }

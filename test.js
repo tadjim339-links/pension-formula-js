@@ -1,0 +1,11 @@
+"use strict";
+const assert = require("assert");
+const { finalAverageSalary, annualPension, bandedPension } = require("./index");
+assert.strictEqual(finalAverageSalary([50000, 52000, 54000, 56000, 60000], 3), 56666.666666666664);
+assert.strictEqual(finalAverageSalary([60000, 50000], 1), 60000);
+assert.strictEqual(annualPension({ fas: 80000, years: 30, ratePercent: 2 }), 48000);
+assert.strictEqual(annualPension({ fas: 80000, years: 40, ratePercent: 2, capShare: 0.75 }), 60000);
+assert.strictEqual(bandedPension({ fas: 100000, years: 25, bands: [{ upto: 20, rate: 1.5 }, { upto: null, rate: 2 }] }), 40000);
+assert.throws(() => annualPension({ fas: 0, years: 1, ratePercent: 1 }), RangeError);
+assert.throws(() => finalAverageSalary([1], 2), RangeError);
+console.log("ok");
